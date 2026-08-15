@@ -1,0 +1,42 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "daily-dish-telebot",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-08-15",
+	"observability": {
+		"enabled": true
+	},
+	"triggers": {
+		"crons": [
+			"*/5 * * * *"
+		]
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "dish-bot",
+			"database_id": "c17c6717-942e-4ce7-9319-7faa08d478d3",
+			"migrations_dir": "migrations"
+		},
+		{
+			"binding": "dish_bot",
+			"database_name": "dish-bot",
+			"database_id": "c17c6717-942e-4ce7-9319-7faa08d478d3",
+			"remote": true
+		}
+	],
+	"vars": {
+		"SHEET_CSV_URL": "https://docs.google.com/spreadsheets/d/1K8T1A6S8RFyPwLjaU614XlORxhD_GyLGcAGwVH55MDM/gviz/tq?tqx=out:csv&sheet=Dishes",
+		"BOT_CHAT_ID": "-1004385381664",
+		"BOT_THREAD_ID": "2",
+		"BOT_TIMEZONE": "Asia/Ho_Chi_Minh",
+		"DELIVERY_TIME": "17:00",
+		"PRICE_THRESHOLD_VND": "50000"
+	},
+	"secrets": {
+		"required": [
+			"TELEGRAM_BOT_TOKEN",
+			"TELEGRAM_WEBHOOK_SECRET"
+		]
+	}
+}
